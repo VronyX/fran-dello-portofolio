@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="portofolio.css" />
+    <script src="portofolio.js" defer></script>
+    <title>Portofolio</title>
+  </head>
+  <body>
+    <!-- Navbar Start -->
+    <header id="Navbar">
+      <a href="#home" class="logo">
+        <span class="logo-icon"></span>
+        Fran Dello
+      </a>
+      <nav>
+        <div id="nav-links" class="nav-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+      <button
+        class="hamburger"
+        id="hamburger"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+    <!-- Navbar End -->
+
+    <!-- Hero Start -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <h2>
+          <span id="greeting" class="hero-greeting">Hi</span>, My Name is
+          <span class="accent">Fran Dello</span>
+        </h2>
+        <h1 class="hero-role">Backend Developer</h1>
+        <p class="hero-desc">
+          Passionate Backend Developer with hands-on experience in .NET Core,
+          microservice architecture, and Python. Strong foundation in API
+          development, database management, and software deployment.
+        </p>
+        <div class="hero-cta">
+          <a
+            href="assets/Fran Dello_CV.pdf"
+            download
+            class="btn btn-primary btn-icon"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v12" />
+              <path d="M7 10l5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            Download CV
+          </a>
+          <a href="#contact" class="btn btn-ghost">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-photo-wrap">
+          <img src="assets/pp2.jpg" alt="Foto Fran Dello" class="hero-photo" />
+          <span class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Open to Work
+          </span>
+        </div>
+      </div>
+    </section>
+    <!-- Hero End -->
+
+    <!-- About Start -->
+    <section class="about" id="about">
+      <div class="section-label">01 — About</div>
+      <h2 class="section-title">Who I Am</h2>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Computer Science student at Binus University (GPA 3.59/4.0) with
+            hands-on experience building
+            <strong>enterprise backend services</strong> using
+            <strong>ASP.NET Web API</strong> and
+            <strong>microservice architecture</strong>, along with end-to-end
+            <strong>Python</strong> projects from development to deployment.
+          </p>
+          <p>
+            Comfortable applying <strong>Clean Architecture</strong> to separate
+            business logic from infrastructure, keeping systems easier to
+            maintain. Also familiar with
+            <strong>containerization (Docker)</strong> and
+            <strong>microservices orchestration</strong>. My motivation is to
+            gain experience, improve my hard skills, and soft skills in the
+            field of technology in a team enviroment.
+          </p>
+          <p>
+            Currently awaiting graduation (2026) and open to backend developer
+            roles, internships, or freelance collaborations.
+          </p>
+        </div>
+
+        <div class="stack-card">
+          <div class="stack-row">
+            <span>Backend</span>
+            <span>ASP.NET Web API, Python</span>
+          </div>
+          <div class="stack-row">
+            <span>Architecture</span>
+            <span>Microservice, Clean Arch.</span>
+          </div>
+          <div class="stack-row">
+            <span>Database</span>
+            <span>PostgreSQL, MySQL</span>
+          </div>
+          <div class="stack-row">
+            <span>Tools</span>
+            <span>Postman, GitHub, Docker</span>
+          </div>
+          <div class="stack-row">
+            <span>Other</span>
+            <span>K2 Nintex, Power Automate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- About End -->
+
+    <!-- Projects Start -->
+    <section class="projects" id="projects">
+      <div class="section-label">02 — Projects</div>
+      <h2 class="section-title">Things I've Built</h2>
+
+      <div class="carousel">
+        <button
+          class="carousel-arrow carousel-arrow--left"
+          id="carouselPrev"
+          aria-label="Previous project"
+        >
+          ‹
+        </button>
+
+        <div class="carousel-viewport" id="carouselViewport">
+          <div class="projects-grid" id="projects-track">
+            <div class="project-card">
+              <div class="project-image">
+                <img
+                  src="assets/quickacq.png"
+                  alt="e-Procurement Application preview"
+                />
+                <span class="project-status">Enterprise</span>
+              </div>
+              <div class="project-body">
+                <span class="project-meta">Internship · PT Inspiro</span>
+                <h3>e-Procurement Application</h3>
+                <p>
+                  Contributed to the backend development of an internal
+                  e-procurement application using ASP.NET Web API with
+                  microservice architecture, supporting the company's purchasing
+                  and vendor management process.
+                </p>
+                <div class="tags">
+                  <span class="tag">ASP.NET Web API</span>
+                  <span class="tag">Microservice</span>
+                  <span class="tag">SQL Server</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-image">
+                <img
+                  src="assets/quickflow.png"
+                  alt="Workflow Service Application preview"
+                />
+                <span class="project-status">Enterprise</span>
+              </div>
+              <div class="project-body">
+                <span class="project-meta">Internship · PT Inspiro</span>
+                <h3>Workflow Service Application</h3>
+                <p>
+                  Developed backend services for an internal workflow automation
+                  system using ASP.NET Web API with Clean Architecture, plus
+                  process automation built on the K2 Nintex platform for
+                  business process management.
+                </p>
+                <div class="tags">
+                  <span class="tag">ASP.NET Web API</span>
+                  <span class="tag">Clean Architecture</span>
+                  <span class="tag">K2 Nintex</span>
+                  <span class="tag">Power Automate</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-image">
+                <video
+                  src="assets/sobatporto.mp4"
+                  alt="Telegram Stock Bot preview"
+                  controls
+                />
+                <span class="project-status project-status--live">Live</span>
+              </div>
+              <div class="project-body">
+                <span class="project-meta"
+                  >Freelance · PT Portus Prima Nusantara</span
+                >
+                <h3>Telegram Bot — Stock Tracker</h3>
+                <p>
+                  Built an end-to-end Telegram bot for stock charts, screeners,
+                  and top-performing stock tracking. Integrated with third-party
+                  stock data APIs, deployed to a VPS, and maintained ongoing.
+                </p>
+                <div class="tags">
+                  <span class="tag">Python</span>
+                  <span class="tag">Telegram Bot API</span>
+                  <span class="tag">VPS Deployment</span>
+                  <span class="tag">GitHub</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-image">
+                <img
+                  src="assets/gymme.png"
+                  alt="GymMe website preview"
+                />
+                <span class="project-status">Campus</span>
+              </div>
+              <div class="project-body">
+                <span class="project-meta">Team of 4 · Binus University</span>
+                <h3>GymMe — Supplement Store</h3>
+                <p>
+                  Built a health supplement e-commerce website with the ASP.NET
+                  framework, focused on backend and database design. Supports
+                  two roles — customer (browse & purchase) and admin (manage
+                  products & orders).
+                </p>
+                <div class="tags">
+                  <span class="tag">ASP.NET</span>
+                  <span class="tag">FullStack</span>
+                  <span class="tag">Database Design</span>
+                </div>
+                <a
+                  href="https://github.com/VronyX/GymMe"
+                  target="_blank"
+                  rel="noopener"
+                  class="project-link"
+                >
+                  View on GitHub →
+                </a>
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-image">
+                <img
+                  src="assets/project-microservices.jpg"
+                  alt="Microservices Order & Shipping Service preview"
+                />
+                <span class="project-status">Certification Project</span>
+              </div>
+              <div class="project-body">
+                <span class="project-meta"
+                  >Dicoding Indonesia · Final Project</span
+                >
+                <h3>Microservices — Order &amp; Shipping Service</h3>
+                <p>
+                  Final project for the "Belajar Membangun Arsitektur
+                  Microservices" certification. Built order-service and
+                  shipping-service, connected through RabbitMQ for async
+                  communication, containerized and deployed to Kubernetes with
+                  Istio as the service mesh.
+                </p>
+                <div class="tags">
+                  <span class="tag">Microservice</span>
+                  <span class="tag">RabbitMQ</span>
+                  <span class="tag">Kubernetes</span>
+                  <span class="tag">Istio</span>
+                  <span class="tag">Docker</span>
+                </div>
+                <a
+                  href="https://github.com/VronyX/a433-microservices"
+                  target="_blank"
+                  rel="noopener"
+                  class="project-link"
+                >
+                  View on GitHub →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="carousel-arrow carousel-arrow--right"
+          id="carouselNext"
+          aria-label="Next project"
+        >
+          ›
+        </button>
+      </div>
+
+      <div class="projects-dots" id="projects-dots"></div>
+    </section>
+    <!-- Projects End -->
+
+    <!-- Skills Start -->
+    <section class="skills" id="skills">
+      <div class="section-label">03 — Skills</div>
+      <h2 class="section-title">Tech I Work With</h2>
+
+      <div class="skills-grid">
+        <div class="skill-item">
+          <img src="https://cdn.simpleicons.org/python/e7e9ee" alt="Python" />
+          <span>Python</span>
+        </div>
+        <div class="skill-item">
+          <img src="https://cdn.simpleicons.org/dotnet/e7e9ee" alt=".NET" />
+          <span>.NET Core</span>
+        </div>
+        <div class="skill-item">
+          <svg
+            viewBox="0 0 76 76"
+            xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+            version="1.1"
+            baseProfile="full"
+            enable-background="new 0 0 76.00 76.00"
+            xml:space="preserve"
+            fill="#000000"
+          >
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g
+              id="SVGRepo_tracerCarrier"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></g>
+            <g id="SVGRepo_iconCarrier">
+              <g>
+                <path
+                  fill="#e7e9ee"
+                  fill-opacity="1"
+                  stroke-width="0.2"
+                  stroke-linejoin="round"
+                  d="M 35.9637,46.3383C 35.2899,46.6109 34.4735,46.8293 33.5147,46.9935C 32.5558,47.1577 31.5706,47.242 30.5589,47.2463C 27.6868,47.2162 25.4612,46.3994 23.8821,44.7958C 22.3031,43.1922 21.5026,40.9825 21.4806,38.1666C 21.5404,35.0746 22.4131,32.7666 24.0985,31.2426C 25.784,29.7185 27.9234,28.9582 30.5167,28.9616C 31.6788,28.9711 32.7115,29.0763 33.615,29.277C 34.5184,29.4778 35.2872,29.7171 35.9215,29.9949L 37.2727,24.8317C 36.6903,24.525 35.7966,24.2474 34.5914,23.9991C 33.3862,23.7507 31.9436,23.6192 30.2634,23.6046C 25.8496,23.6336 22.1919,24.9359 19.2904,27.5117C 16.3889,30.0874 14.8847,33.7629 14.7778,38.538C 14.7826,42.5911 16.0298,45.9268 18.5194,48.545C 21.009,51.1632 24.7126,52.5178 29.63,52.6088C 31.3577,52.5921 32.8532,52.4566 34.1164,52.2024C 35.3796,51.9482 36.305,51.6755 36.8927,51.3843L 35.9637,46.3383 Z "
+                ></path>
+                <path
+                  fill="#e7e9ee"
+                  fill-opacity="1"
+                  stroke-width="0.2"
+                  stroke-linejoin="round"
+                  d="M 48.0013,40.8762L 48.6769,35.7567L 52.5194,35.7567L 51.886,40.8762L 48.0013,40.8762 Z M 46.3123,52.2234L 47.3679,44.6234L 51.2104,44.6234L 50.1125,52.2234L 53.9128,52.2234L 54.9684,44.6234L 59.1064,44.6234L 59.1064,40.8762L 55.644,40.8762L 56.2774,35.7567L 60.2887,35.7567L 60.2887,32.0095L 56.9107,32.0095L 57.9664,24.8317L 54.2084,24.8317L 53.1527,32.0095L 49.2681,32.0095L 50.3237,24.8317L 46.6079,24.8317L 45.51,32.0095L 41.372,32.0095L 41.372,35.7567L 44.9189,35.7567L 44.2433,40.8762L 40.1475,40.8762L 40.1475,44.6234L 43.6099,44.6234L 42.5121,52.2234L 46.3123,52.2234 Z "
+                ></path>
+              </g>
+            </g>
+          </svg>
+          <span>C#</span>
+        </div>
+        <div class="skill-item">
+          <img
+            src="https://cdn.simpleicons.org/javascript/e7e9ee"
+            alt="JavaScript"
+          />
+          <span>JavaScript</span>
+        </div>
+        <div class="skill-item">
+          <img src="https://cdn.simpleicons.org/html5/e7e9ee" alt="HTML5" />
+          <span>HTML</span>
+        </div>
+        <div class="skill-item">
+          <img src="https://cdn.simpleicons.org/css/e7e9ee" alt="CSS3" />
+          <span>CSS</span>
+        </div>
+        <div class="skill-item">
+          <img
+            src="https://cdn.simpleicons.org/postgresql/e7e9ee"
+            alt="PostgreSQL"
+          />
+          <span>PostgreSQL</span>
+        </div>
+        <div class="skill-item">
+          <img src="https://cdn.simpleicons.org/mysql/e7e9ee" alt="MySQL" />
+          <span>MySQL</span>
+        </div>
+        <div class="skill-item">
+          <img src="https://cdn.simpleicons.org/postman/e7e9ee" alt="Postman" />
+          <span>Postman</span>
+        </div>
+        <div class="skill-item">
+          <img src="https://cdn.simpleicons.org/docker/e7e9ee" alt="Docker" />
+          <span>Docker</span>
+        </div>
+        <div class="skill-item">
+          <img src="https://cdn.simpleicons.org/github/e7e9ee" alt="GitHub" />
+          <span>GitHub</span>
+        </div>
+        <div class="skill-item skill-item--text">
+          <span class="skill-item-title">Microservice</span>
+          <span>Architecture</span>
+        </div>
+        <div class="skill-item skill-item--text">
+          <span class="skill-item-title">Power Automate</span>
+          <span>Microsoft</span>
+        </div>
+      </div>
+    </section>
+    <!-- Skills End -->
+
+    <!-- Contact Start -->
+    <section class="contact" id="contact">
+      <div class="contact-inner">
+        <div class="contact-text">
+          <div class="section-label">04 — Contact</div>
+          <h2 class="section-title">Let's Build Something Together</h2>
+          <p>
+            Open to backend developer roles, internships, or freelance
+            collaborations. Feel free to reach out through any of the channels
+            below — I usually reply within a day.
+          </p>
+        </div>
+
+        <div class="contact-links">
+          <a href="mailto:frandel696@gmail.com" class="contact-link">
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-value">frandel696@gmail.com</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/fran-dello-54431a25b"
+            target="_blank"
+            rel="noopener"
+            class="contact-link"
+          >
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-value">fran-dello</span>
+          </a>
+          <a
+            href="https://github.com/vronyx"
+            target="_blank"
+            rel="noopener"
+            class="contact-link"
+          >
+            <span class="contact-link-label">GitHub</span>
+            <span class="contact-link-value">github.com/vronyx</span>
+          </a>
+          <a
+            href="https://wa.me/6282112576724"
+            target="_blank"
+            rel="noopener"
+            class="contact-link"
+          >
+            <span class="contact-link-label">Whatsapp</span>
+            <span class="contact-link-value">+62 821-1257-6724</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        © 2026 Fran Dello. Built with HTML, CSS &amp; JavaScript.
+      </div>
+    </footer>
+    <!-- Contact End -->
+  </body>
+</html>
