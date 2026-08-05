@@ -89,13 +89,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const originalCards = Array.from(originalTrack.children);
     const total = originalCards.length;
 
-    // Berapa card yang tampil "aktif" (tidak blur) sesuai lebar layar
-    function getVisibleCount() {
+    // ---------- Breakpoint rules ----------
+    // Mobile   (<760px)   : 1 card aktif, TANPA peek kiri-kanan
+    // Tablet   (760-1023) : 2 card aktif, TANPA peek kiri-kanan
+    // Desktop  (>=1024px) : peek kiri-kanan aktif, jumlah card aktif
+    //                       menyesuaikan resolusi (Full HD / 2K / 4K)
+    function getConfig() {
       const w = window.innerWidth;
-      if (w >= 2560) return Math.min(4, total);
-      if (w >= 1920) return Math.min(3, total);
-      if (w >= 760) return Math.min(2, total);
-      return 1;
+      if (w >= 2560) return { count: Math.min(3, total), peek: true };  // 4K
+      if (w >= 1920) return { count: Math.min(2, total), peek: true };  // 2K
+      if (w >= 1024) return { count: Math.min(1, total), peek: true };  // Full HD desktop
+      if (w >= 760) return { count: Math.min(2, total), peek: false };  // Tablet
+      return { count: Math.min(1, total), peek: false };                // Mobile
     }
 
     // Buat 3 salinan penuh (kiri-tengah-kanan) supaya efek muter/infinite mulus
@@ -115,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // pointer = posisi index di extendedCards yang lagi jadi "card pertama aktif"
     let pointer = total; // mulai dari salinan tengah, index asli ke-0
-    let visibleCount = getVisibleCount();
+    let config = getConfig();
 
     // Flag supaya klik next/prev beruntun gak numpuk sebelum transisi kelar
     let isTransitioning = false;
@@ -129,12 +134,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const dots = Array.from(dotsWrap.children);
 
-    // FIX #1: pakai offsetWidth, bukan getBoundingClientRect().width.
-    // getBoundingClientRect() ikut kena efek `transform: scale(...)` dari
-    // class .project-card (default) vs .project-card.is-active, jadi
-    // hasil ukurnya berubah-ubah tergantung card itu lagi "blur" atau
-    // "aktif". offsetWidth adalah ukuran layout asli, tidak terpengaruh
-    // transform, sehingga step selalu konsisten.
+    // Pakai offsetWidth (bukan getBoundingClientRect) supaya tidak
+    // terpengaruh transform:scale() dari state blur/aktif card.
     function cardStep() {
       const card = extendedCards[0];
       const gap = parseFloat(getComputedStyle(track).gap) || 0;
@@ -142,19 +143,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function render(animate) {
-      visibleCount = getVisibleCount();
+      config = getConfig();
+      const { count: visibleCount, peek } = config;
       const step = cardStep();
       const gap = parseFloat(getComputedStyle(track).gap) || 0;
 
-      // posisikan supaya 1 card sebelum pointer nempel di kiri viewport (peek)
-      const offset = (pointer - 1) * step;
+      // Kalau ada peek: geser 1 card ke kiri supaya card sebelum pointer
+      // nyembul di tepi kiri viewport. Kalau tidak ada peek, pointer
+      // langsung nempel di tepi kiri (nggak ada yang nyembul).
+      const offset = peek ? (pointer - 1) * step : pointer * step;
 
       track.classList.toggle('is-animating', animate);
       track.style.transform = `translateX(-${offset}px)`;
 
-      // set lebar viewport supaya pas: peek-kiri + N aktif + peek-kanan
-      // tapi jangan pernah lebih lebar dari ruang yang tersedia (hindari overflow)
-      const desiredWidth = step * (visibleCount + 2) - gap;
+      // Lebar viewport: kalau peek aktif, sediakan slot ekstra kiri+kanan.
+      // Kalau tidak, pas persis sejumlah card aktif saja.
+      const slots = visibleCount + (peek ? 2 : 0);
+      const desiredWidth = step * slots - gap;
       const arrowsSpace =
         prevBtn.offsetWidth + nextBtn.offsetWidth + gap * 2 || 160;
       const availableWidth = viewport.parentElement.clientWidth - arrowsSpace;
@@ -169,29 +174,22 @@ document.addEventListener('DOMContentLoaded', () => {
       dots.forEach((dot, i) => dot.classList.toggle('is-active', i === realIndex));
     }
 
-    // FIX #2: transitionend itu bubbling. Setiap .project-card juga punya
-    // transition sendiri (opacity/transform/filter) yang ikut terpicu saat
-    // is-active berubah, dan event-nya menggelembung (bubble) sampai ke
-    // `track`. Tanpa filter ini, afterTransition() jalan berkali-kali per
-    // klik, bikin pointer "meloncat" salah dan carousel terlihat patah.
-    // Solusinya: hanya proses event yang datang dari track sendiri dan
-    // propertinya transform.
+    // transitionend itu bubbling: tiap .project-card juga punya transition
+    // sendiri (opacity/transform/filter) yang ikut kepicu saat is-active
+    // berubah, dan event-nya menggelembung sampai ke `track`. Tanpa filter
+    // ini, afterTransition() jalan berkali-kali dari sumber yang salah.
     function afterTransition(e) {
       if (e.target !== track || e.propertyName !== 'transform') return;
 
-      // Kalau pointer udah nyampe salinan kanan/kiri, loncat diam-diam ke salinan tengah.
-      // PENTING: paksa reflow (track.offsetHeight) setelah class transisi dilepas,
-      // biar browser beneran "lupa" transition sebelum posisi diloncatkan —
-      // kalau nggak, loncatan ini ikut keanimasi dan carousel keliatan patah/glitch.
       if (pointer >= total * 2) {
         pointer -= total;
         track.classList.remove('is-animating');
-        void track.offsetHeight; // force reflow
+        void track.offsetHeight; // force reflow biar loncatan tidak ikut keanimasi
         render(false);
       } else if (pointer < total) {
         pointer += total;
         track.classList.remove('is-animating');
-        void track.offsetHeight; // force reflow
+        void track.offsetHeight;
         render(false);
       }
 
@@ -216,7 +214,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isTransitioning) return;
       const currentReal = ((pointer % total) + total) % total;
       let diff = realIndex - currentReal;
-      // ambil arah terpendek
       if (diff > total / 2) diff -= total;
       if (diff < -total / 2) diff += total;
       if (diff === 0) return;

@@ -20,6 +20,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -28,7 +29,8 @@ body {
   font-family: var(--sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  min-height: 200vh; /* sementara, biar bisa discroll & test blur */
+  overflow-x: hidden;
+  width: 100%;
 }
 
 ::selection {
@@ -52,13 +54,18 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  transition: padding 0.35s ease;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: transparent;
   border-bottom: 1px solid transparent;
-  transition:
-    background 0.35s ease,
-    backdrop-filter 0.35s ease,
-    border-color 0.35s ease,
-    padding 0.35s ease;
+  transition: background 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease;
+  z-index: -1;
+  pointer-events: none;
 }
 
 @media (min-width: 1024px) {
@@ -67,13 +74,15 @@ header {
   }
 }
 
-/* State when scrolled: navbar becomes blurred */
 header.scrolled {
+  padding: 0.875rem 1.5rem;
+}
+ 
+header.scrolled::before {
   background: rgba(13, 13, 15, 0.55);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
-  padding: 0.875rem 1.5rem;
 }
 
 @media (min-width: 1024px) {
@@ -101,7 +110,6 @@ header.scrolled {
   flex-shrink: 0;
 }
 
-/* ---------- NAV LINKS (desktop default) ---------- */
 nav {
   display: flex;
 }
@@ -140,7 +148,6 @@ nav {
   background: var(--accent);
 }
 
-/* ---------- HAMBURGER (mobile) ---------- */
 .hamburger {
   display: flex;
   flex-direction: column;
@@ -166,7 +173,6 @@ nav {
     opacity 0.3s ease;
 }
 
-/* animate into an X when menu is open */
 .hamburger.active span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
@@ -177,7 +183,6 @@ nav {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ---------- MOBILE MENU (dropdown fullscreen) ---------- */
 @media (max-width: 759px) {
   .nav-links {
     position: fixed;
@@ -212,7 +217,6 @@ nav {
   }
 }
 
-/* ---------- DESKTOP ---------- */
 @media (min-width: 760px) {
   .nav-links {
     display: flex;
@@ -246,12 +250,6 @@ nav {
   flex-direction: column;
   gap: 1.25rem;
   text-align: center;
-}
-
-.hero-eyebrow {
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--accent);
 }
 
 .hero-text h2 {
@@ -307,7 +305,10 @@ nav {
   padding: 11px 20px;
   border-radius: 6px;
   border: 1px solid var(--line);
-  transition: border-color 0.15s, background 0.15s, color 0.15s;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    color 0.15s;
 }
 
 .btn-primary {
@@ -336,7 +337,6 @@ nav {
   color: var(--accent);
 }
 
-/* ---------- HERO VISUAL (foto) ---------- */
 .hero-visual {
   display: flex;
   justify-content: center;
@@ -346,7 +346,7 @@ nav {
   position: relative;
   width: 220px;
   height: 220px;
-  padding: 10px; /* gap between ring and photo */
+  padding: 10px;
   border-radius: 50%;
   border: 2px solid var(--line);
 }
@@ -354,7 +354,7 @@ nav {
 .hero-photo-wrap::before {
   content: "";
   position: absolute;
-  inset: -8px; /* second ring, slightly further out, subtle */
+  inset: -8px;
   border-radius: 50%;
   border: 1px solid var(--accent-dim);
 }
@@ -365,7 +365,7 @@ nav {
   border-radius: 50%;
   object-fit: cover;
   display: block;
-  background: var(--bg-soft); /* fallback while image loads */
+  background: var(--bg-soft);
 }
 
 .hero-badge {
@@ -394,7 +394,6 @@ nav {
   box-shadow: 0 0 0 3px var(--accent-dim);
 }
 
-/* ---------- RESPONSIVE: split kiri-kanan di layar besar ---------- */
 @media (min-width: 760px) {
   .hero {
     flex-direction: row;
@@ -444,7 +443,6 @@ nav {
   }
 }
 
-/* ---------- LAYAR BESAR: 2K / 4K ---------- */
 @media (min-width: 1600px) {
   .hero {
     max-width: 1700px;
@@ -637,11 +635,18 @@ nav {
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
+  width: 100%;
+  max-width: 100%;
 }
 
 .carousel-viewport {
   overflow: hidden;
   flex: 1;
+  /* WAJIB: default flex item punya min-width:auto, artinya gak bisa
+     menyusut lebih kecil dari ukuran konten aslinya (track yang berisi
+     3x salinan semua card = jauh lebih lebar dari layar). Ini yang bikin
+     carousel meluber/card kepotong khusus di mobile. */
+  min-width: 0;
   margin: 0 auto;
 }
 
@@ -651,18 +656,24 @@ nav {
   will-change: transform;
 }
 
-/* transisi digontrol lewat class ini; dimatikan sesaat saat "loncat" di titik loop */
 .projects-grid.is-animating {
   transition: transform 0.45s ease;
 }
 
 .project-card {
   flex: 0 0 auto;
-  width: 82vw;
+  width: 70vw;
   opacity: 0.4;
   filter: blur(1.5px);
   transform: scale(0.86);
-  transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    filter 0.35s ease;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .project-card.is-active {
@@ -684,10 +695,11 @@ nav {
   border-radius: 12px 12px 0 0;
 }
 
-.project-image img {
+.project-image img,
+.project-image video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -708,13 +720,6 @@ nav {
 .project-status--live {
   color: var(--accent);
   border-color: var(--accent-dim);
-}
-
-.project-card {
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
 }
 
 .project-body {
@@ -782,19 +787,30 @@ nav {
 /* ---------- ARROW BUTTONS ---------- */
 .carousel-arrow {
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   border: 1px solid var(--line);
   background: var(--bg-soft);
   color: var(--text);
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+@media (min-width: 760px) {
+  .carousel-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
 }
 
 .carousel-arrow:hover {
@@ -822,7 +838,9 @@ nav {
   background: var(--line);
   padding: 0;
   cursor: pointer;
-  transition: background 0.25s ease, transform 0.25s ease;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
 }
 
 .projects-dots button.is-active {
@@ -830,14 +848,22 @@ nav {
   transform: scale(1.3);
 }
 
-/* ---------- RESPONSIVE: jumlah card aktif ---------- */
-/* Mobile: 1 card aktif */
+/* Mobile (<760px): 1 card aktif, tanpa peek — lebar dihitung presisi dari
+   ruang yang benar-benar terpakai: padding .projects (1.5rem x2) + gap
+   .carousel (0.75rem x2) + lebar 2 tombol panah (32px x2), plus sedikit
+   margin ekstra biar card gak mepet ke tombol panah */
+@media (max-width: 759px) {
+  .project-card {
+    width: calc(100vw - 10rem);
+  }
+}
+
+/* Tablet: 2 card aktif, tanpa peek */
 @media (min-width: 760px) {
   .projects {
     padding: 3.5rem 3rem;
   }
 
-  /* Tablet/Desktop: 2 card aktif */
   .project-card {
     width: 340px;
   }
@@ -849,15 +875,15 @@ nav {
   }
 }
 
-/* 2K: 3 card aktif */
-@media (min-width: 1600px) {
+/* Full HD desktop: 1 card aktif + peek kiri-kanan */
+@media (min-width: 1920px) {
   .projects {
     max-width: 1900px;
     padding: 3.5rem 4rem;
   }
 
   .project-card {
-    width: 380px;
+    width: 420px;
   }
 
   .project-body h3 {
@@ -865,8 +891,8 @@ nav {
   }
 }
 
-/* 4K: 4 card aktif */
-@media (min-width: 2200px) {
+/* 4K: 3 card aktif + peek kiri-kanan */
+@media (min-width: 2560px) {
   .projects {
     max-width: 2400px;
   }
@@ -900,18 +926,14 @@ nav {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 1.5rem 1rem;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .skill-item:hover {
   border-color: var(--accent-dim);
   transform: translateY(-3px);
-}
-
-.skill-item img {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
 }
 
 .skill-item img,
@@ -962,7 +984,8 @@ nav {
     padding: 1.75rem 1rem;
   }
 
-  .skill-item img {
+  .skill-item img,
+  .skill-item svg {
     width: 42px;
     height: 42px;
   }
@@ -984,7 +1007,8 @@ nav {
     padding: 7rem 4rem;
   }
 
-  .skill-item img {
+  .skill-item img,
+  .skill-item svg {
     width: 48px;
     height: 48px;
   }
@@ -1035,7 +1059,9 @@ nav {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 1rem 1.25rem;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .contact-link:hover {
@@ -1147,7 +1173,10 @@ footer {
   opacity: 0;
   visibility: hidden;
   transform: translateY(12px);
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s;
   z-index: 90;
 }
 
